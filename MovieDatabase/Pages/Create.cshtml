@@ -1,0 +1,59 @@
+
+@page
+@model MovieDatabase.Pages.CreateModel
+
+@{
+    ViewData["Title"] = "Add a Movie";
+}
+
+<h1>Add a Movie</h1>
+<div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+<form method="post">
+
+    <div class="mb-3">
+        <label asp-for="Movie.Title"
+               class="form-label">Movie Title</label>
+
+        <input asp-for="Movie.Title"
+               class="form-control"
+               placeholder="Enter movie title" />
+
+        <span asp-validation-for="Movie.Title"
+              class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Movie.Genre"
+               class="form-label">Genre</label>
+
+        <input asp-for="Movie.Genre"
+               class="form-control"
+               placeholder="Enter movie genre" />
+
+        <span asp-validation-for="Movie.Genre"
+              class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Movie.Year"
+               class="form-label">Year</label>
+
+        <input asp-for="Movie.Year"
+               class="form-control"
+               type="number"
+               placeholder="Enter release year" />
+
+        <span asp-validation-for="Movie.Year"
+              class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+        Add Movie
+    </button>
+
+    <a asp-page="/Index" class="btn btn-secondary">
+        Cancel
+    </a>
+
+</form>
